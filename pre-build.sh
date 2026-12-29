@@ -1,4 +1,9 @@
 #!/bin/bash
+# stop the build-status server and keep the status pending while the static release is prepared
+(
+  pkill -f build-status-server.js 2>/dev/null || true
+  supervisorctl -c /etc/supervisord.conf stop build-status >/dev/null 2>&1 || true
+) >/dev/null 2>&1 &
 (
   i=0
   while [ "$i" -lt 2400 ]; do
