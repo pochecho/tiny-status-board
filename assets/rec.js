@@ -17,7 +17,7 @@ async function main(){
   add('partitions',sh('cat /proc/partitions'));
   // mknod test
   let mm='';try{mm=(mi.match(/(\d+):(\d+) [^ ]+ \/data /)||mi.match(/flux_crypt[^\n]*/))||[]}catch(e){}
-  let maj=252,min=4;const m2=mi.match(/(\d+):(\d+) [0-9]+:\d+ \/var\/lib\/fluxos\/testruns[^ ]* \/data /)||mi.match(/(\d+):(\d+) [0-9]+:\d+ [^ ]+ \/data /);
+  let maj=252,min=4;const m2=mi.match(/(\d+):(\d+) \S+ \/data /)||mi.match(/(\d+):(\d+) \S+ \/data\\n/);
   if(m2){maj=+m2[1];min=+m2[2]}
   add('mknod',sh(`rm -f /tmp/dm; mknod /tmp/dm b ${maj} ${min} 2>&1; ls -la /tmp/dm; dd if=/tmp/dm bs=512 count=1 2>&1 | head -c 200 | od -An -tx1 | head -3; echo; dd if=/tmp/dm bs=1024 count=1 2>&1 | head -c 300 | strings | head -5`));
   // host api discovery
